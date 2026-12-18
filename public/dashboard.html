@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CraftFit | Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">🧱 CraftFit</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="dashboard-heading">
+        <div>
+          <p class="eyebrow">⛏️ FITNESS INVENTORY</p>
+          <h1>Your workout world</h1>
+        </div>
+      </section>
+
+      <div id="app-message" role="status" aria-live="polite"></div>
+
+      <section class="dashboard-grid">
+        <article class="block-panel form-panel">
+          <h2>➕ Add a workout</h2>
+          <form id="workout-form">
+            <label>
+              Exercise
+              <input id="exercise" name="exercise" required>
+            </label>
+            <label>
+              Category
+              <select id="category" name="category" required>
+                <option value="">Choose a block type</option>
+                <option>Cardio</option>
+                <option>Strength</option>
+                <option>Mobility</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>
+                Minutes
+                <input name="duration" type="number" min="1" required>
+              </label>
+              <label>
+                Calories
+                <input name="calories" type="number" min="0" required>
+              </label>
+            </div>
+            <label>
+              Date
+              <input name="date" type="date" required>
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" rows="3"></textarea>
+            </label>
+            <button class="block-button" type="submit">Save workout 🧱</button>
+          </form>
+        </article>
+
+        <article class="block-panel">
+          <h2>📊 Activity chart</h2>
+          <canvas id="workout-chart" aria-label="Workout duration chart"></canvas>
+        </article>
+
+        <article class="block-panel calendar-panel">
+          <h2>🗓️ Workout calendar</h2>
+          <div id="workout-calendar"></div>
+        </article>
+
+        <article class="block-panel history-panel">
+          <h2>📦 Workout inventory</h2>
+          <div id="workout-list">Loading workouts…</div>
+        </article>
+
+        <article class="block-panel exercise-panel">
+          <h2>🌿 Exercise explorer</h2>
+          <p>Exercise ideas fetched from the external provider through Node.js.</p>
+          <div id="exercise-list">Loading exercise ideas…</div>
+        </article>
+      </section>
+    </main>
+
+    <footer>CraftFit • A blocky fitness adventure</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="/app.js"></script>
+    <script src="/click-sound.js"></script>
+  </body>
+</html>
